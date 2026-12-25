@@ -1,0 +1,8 @@
+[package]
+name = "etere-hackrf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+nusb = "0.2"

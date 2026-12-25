@@ -1,0 +1,13 @@
+/* Etere build file (contains no ETSI code): the only symbols the library
+   exports on Linux and the other ELF systems. Everything else stays local,
+   so the decoder's own functions (for example its `round`) are never bound
+   to the C library's functions of the same name. */
+{
+    global:
+        Init_Decod_Tetra;
+        Bits2prm_Tetra;
+        Decod_Tetra;
+        Post_Process;
+    local:
+        *;
+};

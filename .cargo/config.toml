@@ -1,0 +1,6 @@
+# Toolchain: stable-x86_64-pc-windows-gnu (nessun Visual Studio richiesto).
+# link-self-contained=yes forza il linker incluso in Rust: il gcc 12.2 presente
+# nel PATH di questa macchina non ha libgcc_eh e fa fallire il link.
+# target-cpu=x86-64-v3 abilita AVX2/FMA (CPU dal 2015 in poi) per i loop DSP.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-self-contained=yes", "-C", "target-cpu=x86-64-v3"]

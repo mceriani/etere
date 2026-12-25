@@ -1,0 +1,21 @@
+[package]
+name = "etere-dsp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+num-complex = "0.4"
+rustfft = "6"
+# Decoder of the PNG pictures of DAB+ (already in the tree through the app).
+png = "0.18"
+# AAC / HE-AAC decoder for DAB+ (Apache-2.0, pure Rust, no dependencies).
+rusty_aac = "=2.3.1"
+# RNNoise port (BSD-3-Clause), pure Rust; without its command-line tool.
+nnnoiseless = { version = "0.5.2", default-features = false }
+# TETRA TCH/S channel coding (our own crate, behind `tetra-voice`).
+etere-tetra-codec = { path = "../etere-tetra-codec", optional = true }
+
+[features]
+# TETRA traffic channel in clear (`tetra_voice`), off by default.
+tetra-voice = ["dep:etere-tetra-codec"]

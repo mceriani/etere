@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/etere-hackrf", "crates/etere-dsp", "crates/etere-app", "crates/etere-tetra-codec", "crates/etere-map"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+# Unoptimised DSP cannot keep up with real time: the dev profile is optimised too.
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

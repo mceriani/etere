@@ -1,0 +1,12 @@
+[package]
+name = "etere-tetra-codec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# Optional dependency of etere-dsp behind the `tetra-voice` feature, off by
+# default. Our own implementation; src/tables.rs holds the parameter values
+# defined by EN 300 395-2 clause 5.
+publish = false
+description = "TETRA TCH/S speech channel coding (EN 300 395-2 clause 5) for Etere"
+
+[dependencies]

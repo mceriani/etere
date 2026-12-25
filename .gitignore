@@ -1,0 +1,13 @@
+target/
+*.iq
+*.wav
+# Downloaded firmware package and backup of the board's flash
+/tools/firmware/
+# IQ recordings and scan dumps (large)
+/catture/
+# Copies of each delivered version
+/versioni/
+# Delivered executable, test listenings, working copies
+/dist/
+/ascolti/
+/lavoro/

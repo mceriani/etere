@@ -1,0 +1,32 @@
+[package]
+name = "etere-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "etere"
+path = "src/main.rs"
+
+[features]
+# AMBE+2 voice synthesis (blip25-vocoder: MIT, but with a patent notice "for
+# research and educational purposes only"; off by default, see the README).
+vocoder = ["dep:blip25-vocoder"]
+# TETRA voice in clear (crate etere-tetra-codec, and the ETSI speech decoder
+# loaded at run time as a shared library built by tools/tetra-sdec); off by
+# default.
+tetra-voice = ["etere-dsp/tetra-voice"]
+
+[dependencies]
+blip25-vocoder = { version = "1.1", optional = true, default-features = false }
+etere-hackrf = { path = "../etere-hackrf" }
+etere-dsp = { path = "../etere-dsp" }
+etere-map = { path = "../etere-map" }
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "default_fonts"] }
+cpal = "0.18"
+rtrb = "0.4"
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+dirs = "7"
+windows-sys = { version = "0.61", features = ["Win32_System_Console", "Win32_Foundation", "Win32_System_Threading", "Win32_System_SystemInformation", "Win32_Storage_FileSystem", "Win32_System_Time"] }
